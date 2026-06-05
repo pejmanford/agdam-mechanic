@@ -1,0 +1,436 @@
+/* =========================================
+   GLOBAL APP LAYOUT (چیدمان کلی اپ)
+========================================= */
+
+.agdam-app{
+  direction:rtl; /* راست‌چین برای فارسی */
+  font-family:tahoma,sans-serif; /* فونت ساده و خوانا */
+  background:#0f172a; /* پس‌زمینه مدرن تیره */
+  min-height:100vh; /* کل ارتفاع صفحه */
+  display:flex;
+  flex-direction:column;
+}
+
+
+/* =========================================
+   HERO SECTION (هدر اصلی سایت - سبک 2026)
+========================================= */
+
+.agdam-hero{
+  /* بک‌گراند تصویری + لایه تیره برای خوانایی متن */
+  background:
+  linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8)),
+  url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=80");
+
+  background-size:cover; /* پر کردن کامل */
+  background-position:center;
+
+  color:white;
+  text-align:center;
+
+  padding:150px 20px; /* فضای بزرگ برای حس لوکس */
+  border-radius:0 0 60px 60px;
+
+  box-shadow:0 30px 60px rgba(0,0,0,.4); /* عمق */
+}
+
+.hero-badge{
+  font-size:12px;
+  letter-spacing:4px;
+  opacity:.7;
+  text-transform:uppercase;
+}
+
+.hero-title{
+  font-size:60px;
+  font-weight:900;
+  margin:20px 0;
+}
+
+.hero-desc{
+  font-size:18px;
+  opacity:.85;
+}
+
+
+/* =========================================
+   SERVICES GRID (کارت‌های خدمات)
+========================================= */
+
+.services-container{
+  display:grid; /* شبکه‌ای */
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+  padding:60px 8%;
+}
+
+.service-card{
+  background:white;
+  border-radius:25px;
+  padding:30px;
+
+  position:relative;
+  overflow:hidden;
+
+  transition:.3s; /* انیمیشن نرم */
+}
+
+/* خط رنگی بالای کارت */
+.service-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:5px;
+  width:100%;
+  background:#ff3d00;
+}
+
+/* افکت hover کارت */
+.service-card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 25px 50px rgba(0,0,0,.2);
+}
+
+.service-price{
+  color:#ff3d00;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.service-tag{
+  font-size:13px;
+  color:#666;
+}
+
+
+/* =========================================
+   BOOKING FORM (فرم رزرو مدرن)
+========================================= */
+
+.booking-section{
+  width:55%;
+  max-width:750px;
+  margin:auto;
+  margin-bottom:80px;
+
+  background:white;
+  padding:50px;
+
+  border-radius:35px;
+
+  box-shadow:0 30px 60px rgba(0,0,0,.2);
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+/* هر فیلد فرم */
+.field-group{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:20px;
+}
+
+.field-group input,
+.field-group select{
+  padding:15px;
+  border:2px solid #eee;
+  border-radius:15px;
+  transition:.2s;
+}
+
+/* فوکوس روی input */
+.field-group input:focus,
+.field-group select:focus{
+  border-color:#ff3d00;
+  outline:none;
+}
+
+
+/* =========================================
+   BUTTON (دکمه اصلی)
+========================================= */
+
+.btn-main{
+  width:100%;
+  padding:18px;
+
+  background:#ff3d00;
+  color:white;
+
+  border:none;
+  border-radius:15px;
+
+  font-weight:bold;
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.btn-main:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 30px rgba(255,61,0,.4);
+}
+
+
+/* =========================================
+   SUCCESS BOX
+========================================= */
+
+.booking-success{
+  text-align:center;
+  padding:40px;
+}
+
+
+/* =========================================
+   FOOTER (پایین سایت)
+========================================= */
+
+.footer-area{
+  background:#0b1220;
+  color:white;
+
+  padding:50px;
+  text-align:center;
+
+  border-radius:50px 50px 0 0;
+}
+
+.footer-text-bold{
+  font-weight:bold;
+}
+
+.footer-text-light{
+  font-size:13px;
+  color:#aaa;
+}
+
+
+/* =========================================
+   ADMIN DASHBOARD MODERN (پنل حرفه‌ای تب‌دار)
+========================================= */
+
+.admin-page{
+  min-height:100vh;
+  background:#0f172a;
+  padding:30px;
+  color:white;
+}
+
+/* هدر بالا */
+.admin-header{
+  background:#111827;
+  padding:20px;
+  border-radius:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+/* =========================================
+   TABS (تب‌ها)
+========================================= */
+
+.admin-tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+/* دکمه تب */
+.admin-tab{
+  padding:12px 18px;
+  border-radius:12px;
+  cursor:pointer;
+
+  background:#1f2937;
+  color:#ccc;
+
+  transition:.2s;
+  user-select:none;
+}
+
+/* تب فعال */
+.admin-tab.active{
+  background:#ff3d00;
+  color:white;
+  transform:translateY(-2px);
+}
+
+/* =========================================
+   CARDS (کادرهای اطلاعاتی)
+========================================= */
+
+.admin-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.admin-card{
+  background:#111827;
+  padding:20px;
+  border-radius:18px;
+
+  box-shadow:0 10px 25px rgba(0,0,0,.3);
+  border:1px solid #1f2937;
+}
+
+.admin-card h3{
+  margin:0;
+  font-size:14px;
+  color:#aaa;
+}
+
+.admin-card p{
+  font-size:26px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+/* =========================================
+   TABLE WRAPPER (کادر جدول رزروها)
+========================================= */
+
+.admin-table-wrapper{
+  background:#111827;
+  border-radius:20px;
+  padding:15px;
+  overflow:hidden;
+}
+
+/* جدول */
+.admin-table{
+  width:100%;
+  border-collapse:collapse;
+  direction:rtl;
+}
+
+.admin-table th{
+  background:#0b1220;
+  color:white;
+  padding:15px;
+  font-size:14px;
+}
+
+.admin-table td{
+  padding:14px;
+  text-align:center;
+  border-bottom:1px solid #1f2937;
+  color:#ddd;
+}
+
+/* hover روی ردیف */
+.admin-table tr:hover{
+  background:#1f2937;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-edit{
+  background:#ff3d00;
+  color:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  margin-left:5px;
+}
+
+.btn-delete{
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* =========================================
+   BREAK TIME (ساعت استراحت)
+========================================= */
+
+.break-slot{
+  color:#6b7280;
+  font-size:12px;
+}
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-page{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.7)),
+  url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80");
+
+  background-size:cover;
+}
+
+.login-box{
+  width:420px;
+
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);
+
+  padding:40px;
+  border-radius:25px;
+}
+
+.login-box input{
+  width:100%;
+  padding:15px;
+  margin-bottom:15px;
+
+  border:1px solid #ddd;
+  border-radius:10px;
+}
+
+.login-btn{
+  width:100%;
+  padding:15px;
+
+  background:#ff3d00;
+  color:white;
+
+  border:none;
+  border-radius:10px;
+
+  cursor:pointer;
+}
+
+
+/* =========================================
+   RESPONSIVE (موبایل)
+========================================= */
+
+@media(max-width:768px){
+
+  .booking-section{
+    width:90%;
+    padding:25px;
+  }
+
+  .hero-title{
+    font-size:35px;
+  }
+
+  .admin-page{
+    padding:15px;
+  }
+
+}
